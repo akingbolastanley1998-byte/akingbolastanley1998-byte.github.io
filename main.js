@@ -1,4 +1,4 @@
-// Stanley Akingbola portfolio — theme toggle, scroll reveals, counters, terminal.
+// Stanley Olufisayo portfolio: theme toggle, scroll reveals, counters, terminal.
 (function () {
   var rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -55,7 +55,7 @@
   if (el) {
     var lines = [
       { t: '$ whoami', c: 'cmd' },
-      { t: 'stanley_akingbola  //  cyber security, UK', c: 'out' },
+      { t: 'stanley_olufisayo  //  cyber security, UK', c: 'out' },
       { t: '$ cat findings.json | jq .critical', c: 'cmd' },
       { t: '[CRITICAL] SQLi -> admin login bypass', c: 'crit' },
       { t: '[CRITICAL] JWT alg:none -> forged token', c: 'crit' },

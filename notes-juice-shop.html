@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juice Shop lab note | Stanley Akingbola</title>
+<title>Juice Shop lab note | Stanley Olufisayo</title>
 <meta name="description" content="A plain-English lab note on a penetration test of OWASP Juice Shop: ten findings, four fixed and retested.">
-<meta name="claude:search" content="A plain-English lab note by Stanley Akingbola on penetration testing OWASP Juice Shop: how the login and token flaws worked, how he fixed four of ten findings and retested them, and what it taught. Dark and light theme, phone-friendly.">
+<meta name="claude:search" content="A plain-English lab note by Stanley Olufisayo on penetration testing OWASP Juice Shop: how the login and token flaws worked, how he fixed four of ten findings and retested them, and what it taught. Dark and light theme, phone-friendly.">
 <link rel="canonical" href="https://akingbolastanley1998-byte.github.io/notes-juice-shop.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Juice Shop lab note | Stanley Akingbola">
+<meta property="og:title" content="Juice Shop lab note | Stanley Olufisayo">
 <meta property="og:description" content="A plain-English lab note on a penetration test of OWASP Juice Shop: ten findings, four fixed and retested.">
 <meta property="og:url" content="https://akingbolastanley1998-byte.github.io/notes-juice-shop.html">
 <meta property="og:image" content="https://akingbolastanley1998-byte.github.io/assets/preview.png">
@@ -25,7 +25,7 @@
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header><div class="bar">
-<a class="name" href="index.html"><svg class="logo" viewBox="0 0 88.5 45.5" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9.5"><path class="l-s" d="M35.25 4.75H13.75A9 9 0 0 0 13.75 22.75H25.25A9 9 0 0 1 25.25 40.75H3.25"/><rect class="l-o" x="46.75" y="4.75" width="37" height="36" rx="16"/><path class="l-c" d="M65.25 14.25V31.25"/></g></svg><span class="name-text">stanley.akingbola</span></a>
+<a class="name" href="index.html"><svg class="logo" viewBox="0 0 88.5 45.5" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9.5"><path class="l-s" d="M35.25 4.75H13.75A9 9 0 0 0 13.75 22.75H25.25A9 9 0 0 1 25.25 40.75H3.25"/><rect class="l-o" x="46.75" y="4.75" width="37" height="36" rx="16"/><path class="l-c" d="M65.25 14.25V31.25"/></g></svg><span class="name-text">stanley.olufisayo</span></a>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch theme">
 <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
 <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -40,14 +40,14 @@
 <p>I wanted one project that looks like paid work rather than a list of solved puzzles. OWASP Juice Shop is a free shop made to be attacked, so I could test it legally. I ran it on my own machine, reachable only from that machine, and treated it as if a client had asked me to check it.</p>
 <p>The aim was not only to find problems. It was to write them up so a manager could act, fix some in the code, and prove the fixes work. Finding a hole is the easy half. Showing it is closed is the half that matters to the people who run the system.</p></div>
 <div class="reveal"><h2>How I worked</h2>
-<p>I followed the OWASP Web Security Testing Guide. Because the code is open, I read each feature first, worked out how it could be abused, then tried it. Every attack is a short script, so the result can be checked, and each one saves the full request and reply as evidence.</p></div>
+<p>I followed the OWASP Web Security Testing Guide. Because the code is open, I read each feature first, worked out how it could be abused, then tried it. AI helped write the test scripts, the fixes and the report, and I reproduced three of the findings by hand. Every attack is a short script, so the result can be checked, and each one saves the full request and reply as evidence.</p></div>
 <div class="reveal"><h2>What I found</h2>
 <p>Ten problems: two critical, six high and two medium. A few stood out.</p>
 <h3>The login form trusted what you typed</h3>
 <p>The shop built its login check by gluing your email straight into a database command. So instead of an email I typed a short piece of that command's own language. The check then read as "let this person in if one equals one", which is always true, and the shop logged me in as the first account in its list: the administrator. No password needed.</p>
 <p>The fix is to stop gluing text into commands. You hand the database the command and the values separately, so input is only ever a value, never an instruction. After the change, the trick just fails.</p>
 <h3>The shop accepted a pass it never issued</h3>
-<p>After you log in, the shop gives you a signed pass. The signature is the point: it stops someone writing their own. The shop accepted a pass whose header said "no signature", and believed whatever it claimed. I wrote one by hand saying I was staff, and it let me in.</p>
+<p>After you log in, the shop gives you a signed pass. The signature is the point: it stops someone writing their own. The shop accepted a pass whose header said "no signature", and believed whatever it claimed. A made-up pass claiming to be staff was let straight in.</p>
 <h3>Signing up could make you staff, and a negative number made money</h3>
 <p>The sign-up form saved whatever it was sent, so one extra field made a new account staff. And a basket item with a negative quantity turned into a positive wallet balance at the till: free credit.</p></div>
 <div class="reveal"><h2>Fixing it, and proving the fix</h2>
@@ -59,7 +59,7 @@
 </div></section>
 </main>
 <footer><div class="bar foot">
-<span>Stanley Akingbola, Derby, UK</span>
+<span>Stanley Olufisayo, Derby, UK</span>
 <span class="links">
 <a href="mailto:stanleyakingbolajb@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
