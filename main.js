@@ -5,6 +5,7 @@
   if (reduce || !('IntersectionObserver' in window)) {
     reveals.forEach(el => el.classList.add('in'))
     document.querySelectorAll('.diagram').forEach(d => d.classList.add('go'))
+    document.querySelectorAll('[data-count]').forEach(b => { b.textContent = b.dataset.count })
   } else {
     const io = new IntersectionObserver((entries, obs) => {
       for (const e of entries) {
