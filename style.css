@@ -50,8 +50,10 @@ a{color:inherit}
 /* ---------- HEADER ---------- */
 header{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.3) blur(10px);background:var(--nav);border-bottom:1px solid var(--line)}
 header .bar{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
-.name{font-family:'JetBrains Mono',monospace;font-weight:600;text-decoration:none;color:var(--acctext);font-size:15px}
-.name::after{content:":~$";color:var(--acctext);margin-left:2px;opacity:.85}
+.name{font-family:'JetBrains Mono',monospace;font-weight:600;text-decoration:none;color:var(--acctext);font-size:15px;display:inline-flex;align-items:center;gap:12px}
+.logo{height:26px;width:auto;flex:none}
+.l-s{stroke:var(--ink)}.l-o{stroke:var(--blue)}.l-c{stroke:var(--grn)}
+.name-text::after{content:":~$";color:var(--acctext);margin-left:2px;opacity:.85}
 nav[aria-label]{display:flex;align-items:center;gap:22px}
 nav[aria-label] a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s}
 nav[aria-label] a:hover,nav[aria-label] a[aria-current]{color:var(--ink)}
