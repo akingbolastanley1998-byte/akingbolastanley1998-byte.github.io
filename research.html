@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Stanley Akingbola</title>
+<meta name="description" content="A plain-English summary of a preprint on configuration attacks against robots controlled by language models, and how to cite it.">
+<link rel="canonical" href="https://akingbolastanley1998-byte.github.io/research.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research | Stanley Akingbola">
+<meta property="og:description" content="A plain-English summary of a preprint on configuration attacks against robots controlled by language models, and how to cite it.">
+<meta property="og:url" content="https://akingbolastanley1998-byte.github.io/research.html">
+<meta property="og:image" content="https://akingbolastanley1998-byte.github.io/assets/preview.png">
+<meta property="og:image:alt" content="The chat held against 11 prompt injection attempts. The settings page had no login and let an attacker rewrite the robot's instructions.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap">
+<a class="name" href="index.html">Stanley Akingbola</a>
+<nav aria-label="Main"><a href="projects.html">Projects</a><a href="research.html" aria-current="page">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="main">
+<section><div class="wrap">
+<h1>Research</h1>
+<p class="lead">I study how AI systems get attacked through the parts around the model.</p>
+</div></section>
+<section class="soft"><div class="wrap">
+<h2>Network-Exposed Configuration Attacks on LLM-Controlled Social Robots</h2>
+<p>Stanley Akingbola, Ugbede Ibrahim, Yan Lin Aung, Quang Dan Le and Hong Qing Yu. University of Derby, November 2026. This is a preprint. It has not been peer reviewed yet.</p>
+<p class="actions"><a class="btn main" href="https://arxiv.org/abs/2611.22761">Read it on arXiv</a><a class="btn" href="https://github.com/akingbolastanley1998-byte/reachy-personality-injection">See the code and logs</a></p>
+</div></section>
+<section><div class="wrap two">
+<div>
+<h2>What we found</h2>
+<p>The robot takes its instructions from a personality file. A web page on the local network lets you edit that file. On the version we tested, the page had no login.</p>
+<p>Anyone on the same Wi-Fi could rewrite what the robot was told to be. We proved it by making the robot answer in a different language.</p>
+<p>The model did its job. Across 11 prompt injection attempts it never handed over control. One false claim about who we were did get saved to its memory, but we saw no change in what it would do.</p>
+</div>
+<figure>
+<ul class="paths">
+<li class="path"><div class="door"><b>The chat</b><span>11 prompt injection attempts</span></div><svg class="arrow" viewBox="0 0 64 24" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 12h58M48 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="door end"><b>Held</b><span>None took control of the robot</span></div></li>
+<li class="path open"><div class="door"><b>The settings page</b><span>2 web requests, no login</span></div><svg class="arrow" viewBox="0 0 64 24" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 12h58M48 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="door end"><b>Taken over</b><span>New instructions in under two seconds</span></div></li>
+</ul>
+<figcaption>Two ways in to the same robot. I call the space between them the deployment gap: the model can be sound while the system around it is open.</figcaption>
+</figure>
+</div></section>
+<section class="soft"><div class="wrap">
+<h2>Is it only this robot?</h2>
+<p>We looked at 59 public repositories. Twelve were real robot apps, and we could check the source of 11. Ten of those 11 had an endpoint that changes something without asking for a login.</p>
+<p>It is a small sample, and much of it is hobby or student code. It shows the pattern exists. It does not show how common it is in products people buy.</p>
+<h2>Telling the maker</h2>
+<p>We reported the flaw privately to Pollen Robotics before we published. All testing was on our own hardware.</p>
+</div></section>
+<section><div class="wrap">
+<h2>How to cite it</h2>
+<p>Akingbola, S., Ibrahim, U., Aung, Y. L., Le, Q. D. and Yu, H. Q. (2026) Network-Exposed Configuration Attacks on LLM-Controlled Social Robots. arXiv:2611.22761. Preprint.</p>
+<pre tabindex="0" role="region" aria-label="BibTeX entry">@misc{akingbola2026networkexposed,
+  title         = {Network-Exposed Configuration Attacks on
+                   LLM-Controlled Social Robots},
+  author        = {Akingbola, Stanley and Ibrahim, Ugbede and
+                   Aung, Yan Lin and Le, Quang Dan and Yu, Hong Qing},
+  year          = {2026},
+  eprint        = {2611.22761},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {Preprint}
+}</pre>
+</div></section>
+</main>
+<footer><div class="wrap">
+<a href="mailto:stanleyakingbolajb@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
+<a href="https://github.com/akingbolastanley1998-byte">GitHub</a>
+<a href="cv.html">CV</a>
+</div></footer>
+</body>
+</html>
