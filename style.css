@@ -177,6 +177,12 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:28px 0}
 .foot .links a{color:var(--mut);text-decoration:none;margin-left:16px}
 .foot .links a:hover{color:var(--acctext)}
 
+/* ---------- WIDE PROJECT (image) ---------- */
+.project-wide{background:var(--card);border:1px solid var(--cardbd);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+.project-wide h2{margin-bottom:8px}
+.project-wide p.muted{max-width:70ch}
+.project-wide img{width:100%;height:auto;display:block;margin-top:20px;border-radius:12px;border:1px solid var(--cardbd);background:#fff}
+
 /* ---------- SOCIAL (hero) ---------- */
 .social{margin-top:20px;display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:13.5px}
 .social a{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
