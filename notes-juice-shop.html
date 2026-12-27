@@ -4,65 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juice Shop lab note | Stanley Akingbola</title>
-<meta name="description" content="A plain-English lab note on a penetration test of OWASP Juice Shop: ten findings, four fixed and retested, and what each fix teaches.">
+<meta name="description" content="A plain-English lab note on a penetration test of OWASP Juice Shop: ten findings, four fixed and retested.">
+<meta name="claude:search" content="A plain-English lab note by Stanley Akingbola on penetration testing OWASP Juice Shop: how the login and token flaws worked, how he fixed four of ten findings and retested them, and what it taught. Animated, phone-friendly.">
 <link rel="canonical" href="https://akingbolastanley1998-byte.github.io/notes-juice-shop.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Juice Shop lab note | Stanley Akingbola">
-<meta property="og:description" content="A plain-English lab note on a penetration test of OWASP Juice Shop: ten findings, four fixed and retested, and what each fix teaches.">
+<meta property="og:description" content="A plain-English lab note on a penetration test of OWASP Juice Shop: ten findings, four fixed and retested.">
 <meta property="og:url" content="https://akingbolastanley1998-byte.github.io/notes-juice-shop.html">
 <meta property="og:image" content="https://akingbolastanley1998-byte.github.io/assets/preview.png">
-<meta property="og:image:alt" content="The chat held against 11 prompt injection attempts. The settings page had no login and let an attacker rewrite the robot's instructions.">
+<meta property="og:image:alt" content="A robot chat held against 11 prompt injection attempts while its unprotected settings page was taken over in under two seconds.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap">
+<header><div class="bar">
 <a class="name" href="index.html">Stanley Akingbola</a>
-<nav aria-label="Main"><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
 </div></header>
 <main id="main">
-<section><div class="wrap">
-<h1>Breaking into a practice shop, then fixing it</h1>
-<p class="lead">Lab note, December 2026. A penetration test of OWASP Juice Shop, a web shop that is built to be attacked for training.</p>
-</div></section>
-<section class="soft"><div class="wrap">
-<h2>Why I did this</h2>
-<p>I wanted one project that looks like paid work rather than a list of solved puzzles. OWASP Juice Shop is a free shop that is made to be attacked, so I could test it legally. I ran it on my own machine, reachable only from that machine, and treated it as if a client had asked me to check it.</p>
-<p>The aim was not only to find problems. It was to write them up so a manager could act on them, fix some in the code, and prove the fixes work. Finding a hole is the easy half. Showing it is closed is the half that matters to the people who run the system.</p>
-<h2>How I worked</h2>
-<p>I followed the OWASP Web Security Testing Guide. Because the shop's code is open, I read each feature first, worked out how it could be abused, then tried it. Every attack is a short script, so the result can be checked by anyone, and each one saves the full request and reply as evidence. Nothing in the report rests on memory or on a screenshot alone.</p>
-</div></section>
-<section><div class="wrap">
-<h2>What I found</h2>
+<section class="head"><div class="bar reveal"><p class="eyebrow">Lab note · December 2026</p>
+<h1>Breaking into a practice shop, then fixing it.</h1>
+<p class="lead">A penetration test of OWASP Juice Shop, a web shop that is built to be attacked for training.</p></div></section>
+<section class="band"><div class="bar prose">
+<div class="reveal"><h2>Why I did this</h2>
+<p>I wanted one project that looks like paid work rather than a list of solved puzzles. OWASP Juice Shop is a free shop made to be attacked, so I could test it legally. I ran it on my own machine, reachable only from that machine, and treated it as if a client had asked me to check it.</p>
+<p>The aim was not only to find problems. It was to write them up so a manager could act, fix some in the code, and prove the fixes work. Finding a hole is the easy half. Showing it is closed is the half that matters to the people who run the system.</p></div>
+<div class="reveal"><h2>How I worked</h2>
+<p>I followed the OWASP Web Security Testing Guide. Because the code is open, I read each feature first, worked out how it could be abused, then tried it. Every attack is a short script, so the result can be checked, and each one saves the full request and reply as evidence.</p></div>
+<div class="reveal"><h2>What I found</h2>
 <p>Ten problems: two critical, six high and two medium. A few stood out.</p>
 <h3>The login form trusted what you typed</h3>
-<p>The shop built its login check by gluing your email straight into a database command. So instead of an email I typed a short piece of that command's own language. The check then read as "let this person in if one equals one", which is always true, and the shop logged me in as the first account in its list. That account was the administrator. No password was needed.</p>
-<p>The fix is to stop gluing text into commands. You hand the database the command and the values separately, so your input is only ever treated as a value, never as an instruction. After the change, the same trick just fails to log in. As a bonus, a customer called o'brien can now search without breaking the page, because the apostrophe is no longer read as code.</p>
+<p>The shop built its login check by gluing your email straight into a database command. So instead of an email I typed a short piece of that command's own language. The check then read as "let this person in if one equals one", which is always true, and the shop logged me in as the first account in its list: the administrator. No password needed.</p>
+<p>The fix is to stop gluing text into commands. You hand the database the command and the values separately, so input is only ever a value, never an instruction. After the change, the trick just fails.</p>
 <h3>The shop accepted a pass it never issued</h3>
-<p>After you log in, the shop gives you a signed pass to prove who you are. A signature is the point: it is what stops someone writing their own pass. The shop accepted a pass whose header said, in effect, "this one has no signature", and believed whatever the pass claimed. I wrote a pass by hand that said I was staff, and the shop let me into staff-only data.</p>
-<p>The fix is to refuse any pass that is not properly signed with the server's own key, and to reject the "no signature" option outright. This one needs an old library to be replaced, so I wrote it up and left it open rather than bodge it.</p>
-<h3>Signing up could make you staff</h3>
-<p>The sign-up form saved whatever fields it was sent. By adding one extra field, a role, a brand-new account could be made as accounting or admin. The fix is to decide which fields a form is allowed to set and quietly drop the rest, so the sign-up form can never hand out a staff role.</p>
-<h3>A negative number made money</h3>
-<p>You could set a basket item's quantity to a negative number. At the till the shop worked out your reward points from the total, and the negative line turned into a positive balance in your wallet. Free credit. The fix is to refuse any quantity below one, checked on the server where the customer cannot skip it.</p>
-</div></section>
-<section class="soft"><div class="wrap">
-<h2>Fixing it, and proving the fix</h2>
-<p>I fixed four of the ten in the code: the two text-into-command flaws, the staff-role sign-up and an unprotected product-edit function. Then I ran the whole set of attacks again, from a clean start of the fixed shop. The four no longer worked. Just as important, every normal action still worked: signing up, searching, adding to the basket and checking out. A fix that quietly breaks the shop is not a fix, so I checked for that too.</p>
-<p>I left the other six open on purpose, so the retest shows both a closed result and an open one side by side.</p>
-<h2>What I took from it</h2>
-<p>The same lesson ran through most of the findings. The shop kept trusting input that it should have treated as untrusted: text in a login box, a pass from a browser, a field in a form, a number in a basket. Almost every fix was the same shape, which is to draw a firm line between what the user sends and what the system decides, and to keep that decision on the server.</p>
-<p>It also reminded me that the write-up is part of the work. A manager does not need the clever part. They need to know what the worst three problems are, what they would cost, and that the fixes hold.</p>
-<p>The full report, the attack scripts, the fixes and the evidence are in the project's code. I will link them here once the project is public.</p>
+<p>After you log in, the shop gives you a signed pass. The signature is the point: it stops someone writing their own. The shop accepted a pass whose header said "no signature", and believed whatever it claimed. I wrote one by hand saying I was staff, and it let me in.</p>
+<h3>Signing up could make you staff, and a negative number made money</h3>
+<p>The sign-up form saved whatever it was sent, so one extra field made a new account staff. And a basket item with a negative quantity turned into a positive wallet balance at the till: free credit.</p></div>
+<div class="reveal"><h2>Fixing it, and proving the fix</h2>
+<p>I fixed four of the ten, then ran every attack again from a clean start of the fixed shop. The four no longer worked, and normal shopping still worked, including searching with an apostrophe, which the injection flaw had broken. I left six open on purpose, so the retest shows both a closed and an open result.</p></div>
+<div class="reveal"><h2>What I took from it</h2>
+<p>The same lesson ran through most of the findings: the shop kept trusting input it should have treated as untrusted. Almost every fix was the same shape, which is to draw a firm line between what the user sends and what the system decides, and to keep that decision on the server.</p>
+<p>The full report, scripts, fixes and evidence are in the project's code. I will link them here once the project is public.</p></div>
+<p class="reveal"><a class="arrow-link" href="notes.html">Back to notes</a></p>
 </div></section>
 </main>
-<footer><div class="wrap">
+<footer><div class="bar foot">
+<span>Stanley Akingbola, Derby, UK</span>
+<span class="links">
 <a href="mailto:stanleyakingbolajb@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
 <a href="https://github.com/akingbolastanley1998-byte">GitHub</a>
 <a href="cv.html">CV</a>
+</span>
 </div></footer>
+<script src="main.js" defer></script>
 </body>
 </html>

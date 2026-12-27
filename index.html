@@ -3,51 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stanley Akingbola, cyber security analyst and penetration tester</title>
-<meta name="description" content="Cyber security analyst and penetration tester in Derby, UK. Projects, research on AI robot security, and how to get in touch.">
+<title>Stanley Akingbola, cyber security</title>
+<meta name="description" content="Penetration tester and security analyst in Derby, UK. Projects, research on AI robot security, and how to get in touch.">
+<meta name="claude:search" content="Personal site of Stanley Akingbola, a UK cyber security analyst and penetration tester. Home page with a headline, an animated diagram of his robot-security research, and links to projects, a preprint and contact. Reads like a clean designed portfolio.">
 <link rel="canonical" href="https://akingbolastanley1998-byte.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Stanley Akingbola, cyber security analyst and penetration tester">
-<meta property="og:description" content="Cyber security analyst and penetration tester in Derby, UK. Projects, research on AI robot security, and how to get in touch.">
+<meta property="og:title" content="Stanley Akingbola, cyber security">
+<meta property="og:description" content="Penetration tester and security analyst in Derby, UK. Projects, research on AI robot security, and how to get in touch.">
 <meta property="og:url" content="https://akingbolastanley1998-byte.github.io/">
 <meta property="og:image" content="https://akingbolastanley1998-byte.github.io/assets/preview.png">
-<meta property="og:image:alt" content="The chat held against 11 prompt injection attempts. The settings page had no login and let an attacker rewrite the robot's instructions.">
+<meta property="og:image:alt" content="A robot chat held against 11 prompt injection attempts while its unprotected settings page was taken over in under two seconds.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap">
+<header><div class="bar">
 <a class="name" href="index.html">Stanley Akingbola</a>
-<nav aria-label="Main"><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
 </div></header>
 <main id="main">
-<section><div class="wrap">
-<h1>I test systems, write up what I find and check that the fix works.</h1>
-<p class="lead">Cyber security analyst and penetration tester in Derby, UK. MSc in Cyber Security (Distinction), University of Derby. CompTIA Security+.</p>
-<p class="actions"><a class="btn main" href="projects.html">See my projects</a><a class="btn" href="https://arxiv.org/abs/2611.22761">Read my paper</a></p>
-</div></section>
-<section class="soft"><div class="wrap two">
-<div>
-<h2>An AI robot held firm in conversation, and still got taken over.</h2>
-<p>My co-authors and I tested a small social robot controlled by a language model. Prompt injection did not give us control. The page that manages its personality did, because it never asked for a login.</p>
-<p><a href="research.html">Read the plain-English summary</a></p>
+<section class="hero">
+<div class="bar hero-in">
+<div class="hero-text reveal" data-dir="left">
+<p class="eyebrow">Cyber security · Derby, UK</p>
+<h1>I test systems, write up what I find, and check that the fix works.</h1>
+<p class="lead">Penetration tester and security analyst. MSc in Cyber Security (Distinction), University of Derby. CompTIA Security+.</p>
+<p class="cta"><a class="btn solid" href="projects.html">See my projects</a><a class="btn" href="https://arxiv.org/abs/2611.22761">Read my paper</a></p>
 </div>
-<figure>
-<ul class="paths">
-<li class="path"><div class="door"><b>The chat</b><span>11 prompt injection attempts</span></div><svg class="arrow" viewBox="0 0 64 24" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 12h58M48 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="door end"><b>Held</b><span>None took control of the robot</span></div></li>
-<li class="path open"><div class="door"><b>The settings page</b><span>2 web requests, no login</span></div><svg class="arrow" viewBox="0 0 64 24" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 12h58M48 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="door end"><b>Taken over</b><span>New instructions in under two seconds</span></div></li>
+<div class="hero-art reveal" data-dir="right" data-delay="1"><div class="diagram big" aria-hidden="false">
+<div class="lane reveal" data-dir="left">
+  <div class="node"><b>The chat</b><span>11 prompt injection attempts</span></div>
+  <div class="track"><span class="dot"></span></div>
+  <div class="node ok"><b>Held</b><span>none took control</span></div>
+</div>
+<div class="lane reveal" data-dir="right" data-delay="1">
+  <div class="node"><b>The settings page</b><span>2 requests, no login</span></div>
+  <div class="track hot"><span class="dot"></span></div>
+  <div class="node bad"><b>Taken over</b><span>under two seconds</span></div>
+</div>
+<p class="cap reveal">Two ways in to one robot. The gap between them is what I study.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band tint">
+<div class="bar split">
+<div class="reveal" data-dir="left"><h2>An AI robot held firm in conversation, and still got taken over.</h2>
+<p>My co-authors and I tested a small social robot run by a language model. Prompt injection did not get through. The page that sets its personality did, because it never asked for a login.</p>
+<p><a class="arrow-link" href="research.html">Read the plain-English summary</a></p></div>
+<ul class="stats reveal" data-dir="right">
+<li><b data-count="11">0</b><span>injection attempts, all held</span></li>
+<li><b data-count="2">0</b><span>requests to take it over</span></li>
+<li><b data-count="59">0</b><span>repositories reviewed</span></li>
 </ul>
-<figcaption>Two ways in to the same robot. I call the space between them the deployment gap: the model can be sound while the system around it is open.</figcaption>
-</figure>
-</div></section>
+</div>
+</section>
+
+<section class="band">
+<div class="bar">
+<h2 class="reveal">What I do</h2>
+<div class="cards">
+<article class="card reveal" data-dir="up"><h3>Find it</h3><p>Web and network penetration testing. I reproduce every finding from a clean start and rate it by real risk, not just a score.</p></article>
+<article class="card reveal" data-dir="up" data-delay="1"><h3>Catch it</h3><p>Detection work. I turn the same attacks into log signatures, then test them against normal traffic to keep false alarms down.</p></article>
+<article class="card reveal" data-dir="up" data-delay="2"><h3>Fix it</h3><p>Clear reports and working code fixes, retested to prove they hold. The write-up is part of the job, not an afterthought.</p></article>
+</div>
+</div>
+</section>
 </main>
-<footer><div class="wrap">
+<footer><div class="bar foot">
+<span>Stanley Akingbola, Derby, UK</span>
+<span class="links">
 <a href="mailto:stanleyakingbolajb@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
 <a href="https://github.com/akingbolastanley1998-byte">GitHub</a>
 <a href="cv.html">CV</a>
+</span>
 </div></footer>
+<script src="main.js" defer></script>
 </body>
 </html>

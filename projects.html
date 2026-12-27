@@ -4,45 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Stanley Akingbola</title>
-<meta name="description" content="Finished security projects by Stanley Akingbola, with the problem, the work, the result and links to the code.">
+<meta name="description" content="Finished security projects, with the problem, the work, the result and links to the code.">
+<meta name="claude:search" content="Projects page of Stanley Akingbola, a UK cyber security portfolio. Shows a featured research project on taking over an AI robot through its unprotected settings, with links to the preprint and code. Animated, phone-friendly.">
 <link rel="canonical" href="https://akingbolastanley1998-byte.github.io/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects | Stanley Akingbola">
-<meta property="og:description" content="Finished security projects by Stanley Akingbola, with the problem, the work, the result and links to the code.">
+<meta property="og:description" content="Finished security projects, with the problem, the work, the result and links to the code.">
 <meta property="og:url" content="https://akingbolastanley1998-byte.github.io/projects.html">
 <meta property="og:image" content="https://akingbolastanley1998-byte.github.io/assets/preview.png">
-<meta property="og:image:alt" content="The chat held against 11 prompt injection attempts. The settings page had no login and let an attacker rewrite the robot's instructions.">
+<meta property="og:image:alt" content="A robot chat held against 11 prompt injection attempts while its unprotected settings page was taken over in under two seconds.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap">
+<header><div class="bar">
 <a class="name" href="index.html">Stanley Akingbola</a>
-<nav aria-label="Main"><a href="projects.html" aria-current="page">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a></nav>
 </div></header>
 <main id="main">
-<section><div class="wrap">
-<h1>Projects</h1>
-<p class="lead">I list a project here once it is finished, with its evidence.</p>
-<article class="entry">
+<section class="head"><div class="bar reveal"><p class="eyebrow">Projects</p><h1>Work I can show, start to finish.</h1>
+<p class="lead">Each project goes up here once it is finished, with its evidence and its code.</p></div></section>
+<section class="band"><div class="bar">
+<article class="feature reveal" data-dir="up">
+<div class="feature-body">
 <h2>Taking over an AI robot without talking to it</h2>
-<h3>The problem</h3>
-<p>Most security work on AI robots asks whether you can trick the language model. I wanted to know what happens if you leave the model alone and go for the system around it.</p>
-<h3>What I did</h3>
-<p>I ran the study for my MSc dissertation, then wrote the paper with four co-authors. We tested a Reachy Mini Lite robot that we owned, on private home networks. We tried 11 prompt injection attempts, then looked at the page that manages the robot's personality.</p>
-<h3>The result</h3>
-<p>The attempts did not give us control. The management page did. Two requests with no login replaced the robot's instructions in under two seconds, and the change survived a restart.</p>
-<p class="actions"><a class="btn main" href="https://arxiv.org/abs/2611.22761">Read the preprint</a><a class="btn" href="https://github.com/akingbolastanley1998-byte/reachy-personality-injection">See the code and logs</a></p>
+<p class="muted">MSc dissertation and preprint · penetration testing and research</p>
+<p><b>The problem.</b> Most work on AI robots asks whether you can trick the model. I wanted to know what happens if you leave the model alone and go for the system around it.</p>
+<p><b>What I did.</b> I ran the study, then wrote the paper with four co-authors. We tested a Reachy Mini Lite robot we owned, on private home networks, with 11 injection attempts and a look at the page that manages its personality.</p>
+<p><b>The result.</b> The attempts did not get in. The management page did: two requests, no login, new instructions in under two seconds, surviving a restart.</p>
+<p class="cta"><a class="btn solid" href="https://arxiv.org/abs/2611.22761">Read the preprint</a><a class="btn" href="https://github.com/akingbolastanley1998-byte/reachy-personality-injection">See the code and logs</a></p>
+</div>
+<div class="feature-art"><div class="diagram " aria-hidden="false">
+<div class="lane reveal" data-dir="left">
+  <div class="node"><b>The chat</b><span>11 prompt injection attempts</span></div>
+  <div class="track"><span class="dot"></span></div>
+  <div class="node ok"><b>Held</b><span>none took control</span></div>
+</div>
+<div class="lane reveal" data-dir="right" data-delay="1">
+  <div class="node"><b>The settings page</b><span>2 requests, no login</span></div>
+  <div class="track hot"><span class="dot"></span></div>
+  <div class="node bad"><b>Taken over</b><span>under two seconds</span></div>
+</div>
+<p class="cap reveal">Two ways in to one robot. The gap between them is what I study.</p>
+</div></div>
 </article>
 </div></section>
+<section class="band tint"><div class="bar reveal">
+<h2>More, soon</h2>
+<p>A web application penetration test and a matching detection lab are finished in private and will appear here once they are ready to share.</p>
+</div></section>
 </main>
-<footer><div class="wrap">
+<footer><div class="bar foot">
+<span>Stanley Akingbola, Derby, UK</span>
+<span class="links">
 <a href="mailto:stanleyakingbolajb@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
 <a href="https://github.com/akingbolastanley1998-byte">GitHub</a>
 <a href="cv.html">CV</a>
+</span>
 </div></footer>
+<script src="main.js" defer></script>
 </body>
 </html>
