@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('motion')==='off')document.documentElement.setAttribute('data-motion','off')}catch(e){}</script>
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Stanley Olufisayo</title>
@@ -24,7 +25,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="bar">
+<header><span class="progress" aria-hidden="true"></span><div class="bar">
 <a class="name" href="index.html"><svg class="logo" viewBox="0 0 88.5 45.5" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9.5"><path class="l-s" d="M35.25 4.75H13.75A9 9 0 0 0 13.75 22.75H25.25A9 9 0 0 1 25.25 40.75H3.25"/><rect class="l-o" x="46.75" y="4.75" width="37" height="36" rx="16"/><path class="l-c" d="M65.25 14.25V31.25"/></g></svg><span class="name-text">stanley.olufisayo</span></a>
 <nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a><button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch theme">
 <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -71,6 +72,7 @@
 <a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
 <a href="https://github.com/akingbolastanley1998-byte">GitHub</a>
 <a href="cv.html">CV</a>
+<button id="motion-toggle" class="motion-btn" type="button">Pause animation</button>
 </span>
 </div></footer>
 <script src="main.js" defer></script>

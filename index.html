@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('motion')==='off')document.documentElement.setAttribute('data-motion','off')}catch(e){}</script>
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stanley Olufisayo, cyber security</title>
@@ -24,7 +25,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="bar">
+<header><span class="progress" aria-hidden="true"></span><div class="bar">
 <a class="name" href="index.html"><svg class="logo" viewBox="0 0 88.5 45.5" aria-hidden="true" focusable="false"><g fill="none" stroke-width="9.5"><path class="l-s" d="M35.25 4.75H13.75A9 9 0 0 0 13.75 22.75H25.25A9 9 0 0 1 25.25 40.75H3.25"/><rect class="l-o" x="46.75" y="4.75" width="37" height="36" rx="16"/><path class="l-c" d="M65.25 14.25V31.25"/></g></svg><span class="name-text">stanley.olufisayo</span></a>
 <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="notes.html">Notes</a><a href="about.html">About</a><a href="contact.html">Contact</a><button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch theme">
 <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -36,7 +37,7 @@
 <div class="bar hero-in">
 <div class="hero-text reveal" data-dir="left">
 <p class="eyebrow">Stanley Olufisayo // Derby, UK</p>
-<h1>I find the flaws,<br>then I <span class="grad">close them.</span></h1>
+<h1><span class="ln"><span>I find the flaws,</span></span> <span class="ln"><span>then I <span class="grad">close them.</span></span></span></h1>
 <p class="lead">I am a cyber security analyst and penetration tester. I test systems the way an attacker would, including AI and robots, then help the people who run them close the gaps.</p>
 <p class="muted creds">MSc in Cyber Security (Distinction), University of Derby. CompTIA Security+. More than six years in IT.</p>
 <p class="cta"><a class="btn solid" href="projects.html">See my projects</a><a class="btn" href="https://arxiv.org/abs/2611.22761">Read my paper</a></p>
@@ -48,16 +49,32 @@
 </div>
 </section>
 
-<section class="band tint">
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><div><span>Burp Suite</span><span>Nmap</span><span>Metasploit</span><span>Wireshark</span><span>Splunk</span><span>Sigma rules</span><span>MITRE ATT&amp;CK</span><span>MITRE ATLAS</span><span>Linux</span><span>Windows Server</span><span>Active Directory</span><span>Microsoft 365</span><span>AWS IAM</span><span>Bash</span><span>PowerShell</span><span>Python</span></div><div><span>Burp Suite</span><span>Nmap</span><span>Metasploit</span><span>Wireshark</span><span>Splunk</span><span>Sigma rules</span><span>MITRE ATT&amp;CK</span><span>MITRE ATLAS</span><span>Linux</span><span>Windows Server</span><span>Active Directory</span><span>Microsoft 365</span><span>AWS IAM</span><span>Bash</span><span>PowerShell</span><span>Python</span></div></div></div>
+
+<section class="band tint robot-band">
 <div class="bar split">
 <div class="reveal" data-dir="left"><h2>An AI robot held firm in conversation, and still got taken over.</h2>
 <p class="muted">My co-authors and I tested a small social robot run by a language model. Prompt injection did not get through. The page that sets its personality did, because it never asked for a login.</p>
 <p><a class="arrow-link" href="research.html">Read the plain-English summary</a></p></div>
-<ul class="stats reveal" data-dir="right">
+<div class="reveal" data-dir="right">
+<svg class="robot" viewBox="0 0 520 300" role="img" aria-label="Animated drawing. Messages from the chat bounce off the robot's shield. A request from the settings page gets straight in and the robot's eyes turn red.">
+<path class="wire" d="M138 78H312"/><path class="wire" d="M138 222H372"/>
+<g class="src"><rect x="2" y="50" width="136" height="56" rx="12"/><text x="70" y="84">the chat</text></g>
+<g class="src"><rect x="2" y="194" width="136" height="56" rx="12"/><text x="70" y="228">settings</text></g>
+<text class="lab held" x="222" y="52">11 tries: held</text><text class="lab in" x="238" y="258">2 requests: in</text>
+<circle class="pk p1" cx="146" cy="78" r="7"/><circle class="pk p2" cx="146" cy="78" r="7"/><circle class="pk p3" cx="146" cy="78" r="7"/>
+<circle class="pk hot" cx="146" cy="222" r="8"/>
+<path class="shield" d="M322 36Q346 78 322 120"/>
+<g class="bot"><path class="ant" d="M412 46L400 18M468 46L480 18"/><circle class="tip" cx="400" cy="16" r="6"/><circle class="tip" cx="480" cy="16" r="6"/>
+<rect class="shell" x="364" y="44" width="152" height="98" rx="34"/><rect class="face" x="380" y="62" width="120" height="60" rx="26"/>
+<g class="eyes"><circle cx="418" cy="92" r="12"/><circle cx="462" cy="92" r="12"/></g>
+<path class="shell" d="M418 142h44v18h-44z"/><path class="shell" d="M392 160h96a18 18 0 0 1 18 18v72a22 22 0 0 1-22 22h-88a22 22 0 0 1-22-22v-72a18 18 0 0 1 18-18z"/><circle class="core" cx="440" cy="216" r="17"/></g>
+</svg>
+<ul class="stats">
 <li><b data-count="11">0</b><span>injection attempts, all held</span></li>
 <li><b data-count="2">0</b><span>requests to take it over</span></li>
 <li><b data-count="59">0</b><span>repositories reviewed</span></li>
-</ul>
+</ul></div>
 </div>
 </section>
 
@@ -65,9 +82,9 @@
 <div class="bar">
 <h2 class="reveal">What I do</h2>
 <div class="cards">
-<article class="card reveal" data-dir="up"><h3>Find it</h3><p>Web and network penetration testing, and testing AI systems for prompt injection and data leaks. I rate each finding by real risk, not just a score.</p></article>
-<article class="card reveal" data-dir="up" data-delay="1"><h3>Catch it</h3><p>Detection work. I pair attack tests with Sigma rules, so the same attack can be spotted in the logs.</p></article>
-<article class="card reveal" data-dir="up" data-delay="2"><h3>Fix it</h3><p>Plain-English reports with fixes people can follow, then a retest to check they hold.</p></article>
+<article class="card reveal" data-dir="up"><svg class="ico radar" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24"/><circle cx="28" cy="28" r="13"/><path class="sweep" d="M28 28V4A24 24 0 0 1 49 16z"/><circle class="blip" cx="38" cy="17" r="3"/></svg><h3>Find it</h3><p>Web and network penetration testing, and testing AI systems for prompt injection and data leaks. I rate each finding by real risk, not just a score.</p></article>
+<article class="card reveal" data-dir="up" data-delay="1"><svg class="ico pulse" viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="8" width="50" height="40" rx="7"/><path class="beat" pathLength="100" d="M8 30h9l5-12 8 22 6-14 3 4h9"/></svg><h3>Catch it</h3><p>Detection work. I pair attack tests with Sigma rules, so the same attack can be spotted in the logs.</p></article>
+<article class="card reveal" data-dir="up" data-delay="2"><svg class="ico shieldi" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4l20 8v14c0 13-8 21-20 26C16 47 8 39 8 26V12z"/><path class="tick" pathLength="100" d="M18 28l7 8 14-16"/></svg><h3>Fix it</h3><p>Plain-English reports with fixes people can follow, then a retest to check they hold.</p></article>
 </div>
 </div>
 </section>
@@ -98,6 +115,7 @@
 <a href="https://www.linkedin.com/in/stanley-akingbola-45293b209">LinkedIn</a>
 <a href="https://github.com/akingbolastanley1998-byte">GitHub</a>
 <a href="cv.html">CV</a>
+<button id="motion-toggle" class="motion-btn" type="button">Pause animation</button>
 </span>
 </div></footer>
 <script src="main.js" defer></script>
