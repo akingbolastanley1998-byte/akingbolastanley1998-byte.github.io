@@ -12,8 +12,8 @@
         if (!e.isIntersecting) continue
         e.target.classList.add('in')
         obs.unobserve(e.target)
-        const b = e.target.querySelector && e.target.querySelector('[data-count]')
-        if (b) countUp(b)
+        if (e.target.matches && e.target.matches('[data-count]')) countUp(e.target)
+        if (e.target.querySelectorAll) e.target.querySelectorAll('[data-count]').forEach(countUp)
         if (e.target.matches && e.target.matches('.diagram')) e.target.classList.add('go')
       }
     }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' })
